@@ -1,0 +1,1168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>secret 💙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@500;600&display=swap');
+
+:root {
+    --blue:#69baff;
+    --light:#d5edff;
+    --navy:#06152e;
+    --glass:rgba(9,30,63,.78);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+    color:white;
+    background:#020714;
+}
+
+button { font-family:inherit; cursor:pointer; }
+
+/* BACKGROUND */
+
+#background {
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    background:
+        radial-gradient(ellipse at 15% 20%,#174a80 0%,transparent 40%),
+        radial-gradient(ellipse at 85% 80%,#18245f 0%,transparent 40%),
+        linear-gradient(135deg,#020611,#071a38,#020611);
+    background-size:200% 200%;
+    animation:backgroundMove 14s ease infinite alternate;
+}
+
+@keyframes backgroundMove {
+    from { background-position:0 0; }
+    to { background-position:100% 100%; }
+}
+
+#stars,#effects {
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+#stars { z-index:-3; }
+#effects { z-index:30; }
+
+.star {
+    position:absolute;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 10px white;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity:.2; transform:scale(.7); }
+    to { opacity:1; transform:scale(1.6); }
+}
+
+.heart {
+    position:absolute;
+    bottom:-40px;
+    color:#91d0ff;
+    text-shadow:0 0 15px #168bff;
+    animation:floatHeart 9s linear forwards;
+}
+
+@keyframes floatHeart {
+    0% { transform:translateY(0) rotate(0); opacity:0; }
+    15% { opacity:1; }
+    100% { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+}
+
+.butterfly {
+    position:absolute;
+    font-size:22px;
+    animation:butterflyMove 12s linear forwards;
+}
+
+@keyframes butterflyMove {
+    0% { transform:translate(0,0) rotate(-10deg); opacity:0; }
+    10% { opacity:1; }
+    50% { transform:translate(100px,-150px) rotate(15deg); }
+    100% { transform:translate(-80px,-500px) rotate(-15deg); opacity:0; }
+}
+
+.shooting-star {
+    position:absolute;
+    width:130px;
+    height:2px;
+    background:linear-gradient(90deg,white,transparent);
+    box-shadow:0 0 10px #8acbff;
+    transform:rotate(-35deg);
+    animation:shooting 1.5s linear forwards;
+}
+
+@keyframes shooting {
+    from { transform:translate(0,0) rotate(-35deg); opacity:1; }
+    to { transform:translate(-400px,300px) rotate(-35deg); opacity:0; }
+}
+
+.sparkle {
+    position:absolute;
+    color:white;
+    text-shadow:0 0 12px #8acbff;
+    animation:sparkle .9s ease-out forwards;
+}
+
+@keyframes sparkle {
+    from { transform:scale(0); opacity:1; }
+    to { transform:scale(2) rotate(90deg); opacity:0; }
+}
+
+#cursorGlow {
+    position:fixed;
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    background:#258bff15;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    z-index:1;
+}
+
+/* INTRO */
+
+#enterScreen {
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:25px;
+    background:
+        radial-gradient(circle at center,#123d75,transparent 55%),
+        #020611;
+    transition:opacity .9s,visibility .9s;
+}
+
+#enterScreen.hide {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.intro-heart {
+    font-size:75px;
+    filter:drop-shadow(0 0 25px #168bff);
+    animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.2); }
+}
+
+.intro-title {
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(55px,12vw,90px);
+    color:#b4e0ff;
+    text-shadow:0 0 35px #258bff;
+    margin:15px 0;
+    animation:titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-10px); }
+}
+
+.intro-subtitle {
+    color:#d3eaff;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:30px;
+}
+
+#enterButton {
+    position:relative;
+    z-index:10000;
+    padding:16px 35px;
+    border-radius:50px;
+    border:1px solid #b4e0ff;
+    background:linear-gradient(135deg,#1b75c6,#081a3d);
+    color:white;
+    box-shadow:0 0 25px #168bff80;
+    transition:.3s;
+    touch-action:manipulation;
+}
+
+#enterButton:hover {
+    transform:scale(1.08);
+    box-shadow:0 0 40px #329cff;
+}
+
+/* MAIN */
+
+#mainWebsite {
+    display:none;
+    position:relative;
+    z-index:5;
+    min-height:100vh;
+}
+
+#mainWebsite.show {
+    display:block;
+    animation:mainAppear 1.2s ease;
+}
+
+@keyframes mainAppear {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+nav {
+    position:fixed;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:100;
+    display:flex;
+    gap:22px;
+    align-items:center;
+    justify-content:center;
+    width:max-content;
+    max-width:94%;
+    padding:13px 23px;
+    border:1px solid #83caff55;
+    border-radius:50px;
+    background:rgba(3,15,35,.72);
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 25px #168bff20;
+}
+
+nav a {
+    color:#d5edff;
+    text-decoration:none;
+    font-size:10px;
+    transition:.3s;
+}
+
+nav a:hover {
+    color:white;
+    text-shadow:0 0 12px #69baff;
+}
+
+.hero {
+    min-height:100vh;
+    padding:120px 20px 70px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.small-title {
+    color:#8ccaff;
+    letter-spacing:4px;
+    font-size:10px;
+    margin-bottom:20px;
+}
+
+.hero h1 {
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(85px,16vw,145px);
+    color:#b8e2ff;
+    text-shadow:0 0 35px #258bff;
+    animation:glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow:0 0 15px #258bff; }
+    to { text-shadow:0 0 45px #258bff,0 0 80px #174bff; }
+}
+
+.hero p {
+    margin-top:15px;
+    color:#d0e8ff;
+    font-size:13px;
+}
+
+.scroll-hint {
+    margin-top:70px;
+    color:#9ccfff;
+    font-size:11px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(9px); }
+}
+
+/* OVERLAY BUTTONS */
+
+.overlay-buttons {
+    min-height:75vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:90px 20px;
+    text-align:center;
+}
+
+.overlay-buttons h2,
+.overlay-title {
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(45px,9vw,75px);
+    color:#a8d8ff;
+    text-shadow:0 0 20px #258bff;
+    margin-bottom:15px;
+}
+
+.overlay-buttons p {
+    color:#c4e3ff;
+    font-size:12px;
+    margin-bottom:35px;
+}
+
+.detail-grid {
+    width:min(750px,95%);
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+}
+
+.detail-tile {
+    min-height:170px;
+    padding:25px 15px;
+    border:1px solid #83caff66;
+    border-radius:22px;
+    background:linear-gradient(145deg,#153e70aa,#06152fdd);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 25px #168bff20;
+    transition:.4s;
+    color:white;
+}
+
+.detail-tile:hover {
+    transform:translateY(-10px) scale(1.025);
+    box-shadow:0 0 35px #168bff60;
+}
+
+.tile-icon {
+    font-size:35px;
+    margin-bottom:13px;
+    display:block;
+}
+
+.detail-tile h3 {
+    color:#b9e1ff;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.detail-tile p {
+    font-size:10px;
+    color:#c5e4ff;
+    margin:0;
+}
+
+/* MODAL OVERLAYS */
+
+.modal {
+    position:fixed;
+    inset:0;
+    z-index:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+    background:rgba(0,5,18,.78);
+    backdrop-filter:blur(12px);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .4s,visibility .4s;
+}
+
+.modal.active {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+
+.modal-panel {
+    position:relative;
+    width:min(650px,100%);
+    max-height:85vh;
+    overflow-y:auto;
+    padding:35px 25px;
+    border:1px solid #83caff88;
+    border-radius:25px;
+    background:linear-gradient(145deg,rgba(13,43,82,.97),rgba(3,13,34,.97));
+    box-shadow:0 0 55px #168bff35;
+    text-align:center;
+    transform:translateY(35px) scale(.95);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal.active .modal-panel {
+    transform:translateY(0) scale(1);
+}
+
+.close-modal {
+    position:absolute;
+    top:12px;
+    right:15px;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    border:1px solid #8acbff88;
+    color:white;
+    background:#143e70;
+    font-size:18px;
+}
+
+.modal-panel h2 {
+    font-family:'Great Vibes',cursive;
+    color:#a8d8ff;
+    font-size:48px;
+    margin-bottom:15px;
+    text-shadow:0 0 20px #258bff;
+}
+
+.modal-panel p {
+    color:#d3eaff;
+    font-size:13px;
+    line-height:2;
+}
+
+.modal-label {
+    color:#80c4ff;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+/* ENVELOPE */
+
+.envelope-stage {
+    min-height:420px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    padding-top:30px;
+}
+
+.envelope {
+    position:relative;
+    width:min(310px,82vw);
+    height:190px;
+    border:0;
+    background:transparent;
+    perspective:1000px;
+    isolation:isolate;
+    filter:drop-shadow(0 12px 25px #0009);
+    animation:envelopeFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+    0%,100% { transform:translateY(0) rotate(0); }
+    50% { transform:translateY(-12px) rotate(.5deg); }
+}
+
+.env-back {
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:linear-gradient(145deg,#286eae,#0d315f);
+    border:1px solid #8acbff;
+    border-radius:8px;
+}
+
+.letter-paper {
+    position:absolute;
+    left:7%;
+    width:86%;
+    height:160px;
+    bottom:5px;
+    z-index:2;
+    padding:15px;
+    border-radius:7px;
+    background:linear-gradient(135deg,#fff,#dceeff);
+    color:#12345b;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 15px #0004;
+    transition:transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.letter-paper h3 {
+    font-family:'Great Vibes',cursive;
+    font-size:29px;
+    color:#14518b;
+}
+
+.letter-paper p {
+    color:#244d73;
+    font-size:10px;
+    margin-top:7px;
+}
+
+.env-front {
+    position:absolute;
+    inset:0;
+    z-index:4;
+    background:linear-gradient(145deg,#1d5c99,#0a2b57);
+    clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);
+    border-radius:8px;
+    pointer-events:none;
+}
+
+.env-flap {
+    position:absolute;
+    inset:0;
+    z-index:5;
+    background:linear-gradient(135deg,#65b5f5,#174c86);
+    clip-path:polygon(0 0,100% 0,50% 58%);
+    transform-origin:top center;
+    transition:transform .85s ease;
+    pointer-events:none;
+}
+
+.wax-seal {
+    position:absolute;
+    left:50%;
+    top:48%;
+    transform:translate(-50%,-50%);
+    z-index:6;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#d9efff,#2878c4,#10365e);
+    border:2px solid #b5e2ff;
+    box-shadow:0 0 20px #60baff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+    transition:opacity .3s,transform .5s;
+    pointer-events:none;
+}
+
+.envelope.open .env-flap {
+    transform:rotateX(180deg);
+}
+
+.envelope.open .letter-paper {
+    z-index:7;
+    transform:translateY(-145px);
+}
+
+.envelope.open .wax-seal {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(0);
+}
+
+.envelope-instruction {
+    margin-top:25px;
+    font-size:11px;
+    color:#b9e1ff;
+}
+
+.action-button {
+    margin-top:20px;
+    padding:12px 26px;
+    border-radius:40px;
+    border:1px solid #9bd3ff;
+    background:linear-gradient(135deg,#1768bd,#081b42);
+    color:white;
+    box-shadow:0 0 20px #168bff45;
+    transition:.3s;
+}
+
+.action-button:hover {
+    transform:scale(1.06);
+    box-shadow:0 0 30px #168bff;
+}
+
+/* LETTER */
+
+.typed-letter {
+    min-height:190px;
+    white-space:pre-line;
+    text-align:left;
+}
+
+.signature {
+    font-family:'Caveat',cursive;
+    font-size:30px;
+    text-align:right;
+    color:#9ed5ff;
+    margin-top:20px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:25px;
+}
+
+.time-box {
+    width:85px;
+    padding:18px 8px;
+    border-radius:16px;
+    border:1px solid #63b2ff;
+    background:linear-gradient(145deg,#153c70,#071a39);
+    box-shadow:0 0 20px #147cff30;
+}
+
+.time-box strong {
+    display:block;
+    color:#a9d9ff;
+    font-size:27px;
+}
+
+.time-box span {
+    font-size:9px;
+    color:#d0e7ff;
+}
+
+/* GALLERY */
+
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.gallery img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    border:1px solid #70baff;
+    transition:.4s;
+    box-shadow:0 0 20px #168bff30;
+}
+
+.gallery img:hover {
+    transform:scale(1.05) rotate(1deg);
+    box-shadow:0 0 30px #168bff;
+}
+
+footer {
+    padding:35px 15px;
+    text-align:center;
+    color:#8bbde9;
+    font-size:11px;
+    border-top:1px solid #4c9eff30;
+}
+
+@media(max-width:600px) {
+    nav {
+        gap:12px;
+        padding:12px 15px;
+    }
+
+    nav a { font-size:9px; }
+
+    .detail-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .detail-tile {
+        min-height:150px;
+        padding:18px 10px;
+    }
+
+    .modal-panel { padding:35px 18px 25px; }
+    .envelope-stage { min-height:400px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+<div id="stars"></div>
+<div id="effects"></div>
+<div id="cursorGlow"></div>
+
+<!-- INTRO -->
+
+<div id="enterScreen">
+    <div class="intro-heart">💙</div>
+    <div class="intro-title">For Angela</div>
+    <p class="intro-subtitle">A LITTLE SURPRISE MADE JUST FOR YOU</p>
+    <button id="enterButton" type="button">ENTER MY HEART 💙</button>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="Co-Pilot - Just Hush (featuring J.O.L.O. & Rjay Ty) [Official Lyric Video].mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN WEBSITE -->
+
+<div id="mainWebsite">
+
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#details">DETAILS</a>
+    <a href="#memories">MEMORIES</a>
+</nav>
+
+<!-- HOME -->
+
+<header class="hero" id="home">
+    <div class="small-title">I LOVE YOU ALWAYS BABY</div>
+    <h1>happy monthsarry</h1>
+    <p>ADVANCE HEHE SANA MA APPRECIATE MO TO💙</p>
+    <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+</header>
+
+<!-- OVERLAY DETAIL BUTTONS -->
+
+<section class="overlay-buttons" id="details">
+    <div class="small-title">A WORLD MADE FOR YOU</div>
+    <h2>Our Little Story</h2>
+    <p>Every button holds a little surprise for you, Angela.</p>
+
+    <div class="detail-grid">
+
+        <button class="detail-tile" data-modal="envelopeModal">
+            <span class="tile-icon">💌</span>
+            <h3>Secret Letter</h3>
+            <p>A special letter waiting to be opened</p>
+        </button>
+
+        <button class="detail-tile" data-modal="letterModal">
+            <span class="tile-icon">💙</span>
+            <h3>My Love Letter</h3>
+            <p>Words straight from my heart</p>
+        </button>
+
+        <button class="detail-tile" data-modal="countdownModal">
+            <span class="tile-icon">⏳</span>
+            <h3>Our Special Date</h3>
+            <p>A countdown to December 29, 2026</p>
+        </button>
+
+        <button class="detail-tile" data-modal="galleryModal">
+            <span class="tile-icon">📸</span>
+            <h3>Our Memories</h3>
+            <p>Little moments worth remembering</p>
+        </button>
+
+        <button class="detail-tile" data-modal="messageModal">
+            <span class="tile-icon">✨</span>
+            <h3>Sweet Messages</h3>
+            <p>A random reminder just for you</p>
+        </button>
+
+    </div>
+</section>
+
+<!-- MEMORY SECTION -->
+
+<section class="overlay-buttons" id="memories">
+    <div class="small-title">MADE WITH CARE</div>
+    <h2>For You Baby</h2>
+    <p style="max-width:500px;line-height:2">
+        Thank you for being part of my life.
+        This little website is a collection of words,
+        memories, and details made especially for you. 💙
+    </p>
+    <button class="action-button" data-open="letterModal">
+        Read My Message 💌
+    </button>
+</section>
+
+<footer>
+    happy monthsarry again baby 💙<br>
+    December 29, 2026
+</footer>
+
+</div>
+
+<!-- ENVELOPE MODAL -->
+
+<div class="modal" id="envelopeModal">
+    <div class="modal-panel">
+        <button class="close-modal" aria-label="Close">×</button>
+        <div class="modal-label">A SPECIAL DELIVERY</div>
+        <h2>A Letter For You</h2>
+        <p>Something special is waiting inside this envelope.</p>
+
+        <div class="envelope-stage">
+
+            <button class="envelope" id="envelope" type="button"
+                aria-label="Open or close envelope">
+
+                <div class="env-back"></div>
+
+                <div class="letter-paper">
+                    <div style="font-size:25px">💙</div>
+                    <h3>Dear Baby</h3>
+                    <p>galingan mo sa lahat ng bagay andito lang ako palaging naka supporta sayo</p>
+                    <p>i love you always 💌</p>
+                </div>
+
+                <div class="env-front"></div>
+                <div class="env-flap"></div>
+                <div class="wax-seal">♥</div>
+            </button>
+
+            <p class="envelope-instruction" id="envelopeHint">
+                Tap the envelope to open it 💌
+            </p>
+
+            <button class="action-button" id="envelopeToggle" type="button">
+                Open My Letter
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- LOVE LETTER MODAL -->
+
+<div class="modal" id="letterModal">
+    <div class="modal-panel">
+        <button class="close-modal" aria-label="Close">×</button>
+        <div class="modal-label">WORDS FROM MY HEART</div>
+        <h2>My Love Letter</h2>
+
+        <p class="typed-letter" id="typedLetter"></p>
+
+        <div class="signature">With love, always 💙</div>
+
+        <p style="margin-top:20px;font-size:10px;color:#8dcaff">
+            TO: ANGELA<br>
+            DECEMBER 29, 2026
+        </p>
+    </div>
+</div>
+
+<!-- COUNTDOWN MODAL -->
+
+<div class="modal" id="countdownModal">
+    <div class="modal-panel">
+        <button class="close-modal" aria-label="Close">×</button>
+        <div class="modal-label">A DAY TO REMEMBER</div>
+        <h2>Our Special Date</h2>
+        <p>December 29, 2026 💙</p>
+
+        <div class="countdown">
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>DAYS</span>
+            </div>
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>HOURS</span>
+            </div>
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>MINUTES</span>
+            </div>
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>SECONDS</span>
+            </div>
+        </div>
+
+        <p style="margin-top:25px">
+            Every moment is worth celebrating.
+        </p>
+    </div>
+</div>
+
+<!-- GALLERY MODAL -->
+
+<div class="modal" id="galleryModal">
+    <div class="modal-panel">
+        <button class="close-modal" aria-label="Close">×</button>
+        <div class="modal-label">OUR LITTLE MEMORIES</div>
+        <h2>Photo Gallery</h2>
+
+        <div class="gallery">
+            <img src="hs.png" alt="Memory 1">
+            <img src="hsh.png" alt="Memory 2">
+            <img src="ms.png" alt="Memory 3">
+        </div>
+
+        <p style="margin-top:20px">
+            Every picture holds a special memory. 💙
+        </p>
+    </div>
+</div>
+
+<!-- RANDOM MESSAGE MODAL -->
+
+<div class="modal" id="messageModal">
+    <div class="modal-panel">
+        <button class="close-modal" aria-label="Close">×</button>
+        <div class="modal-label">A LITTLE REMINDER</div>
+        <h2>Just For You</h2>
+        <p id="randomMessage">
+            I love you so much, Angela. 💙
+        </p>
+        <button class="action-button" id="messageButton">
+            Another Message ✨
+        </button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const enterScreen = document.getElementById("enterScreen");
+    const enterButton = document.getElementById("enterButton");
+    const mainWebsite = document.getElementById("mainWebsite");
+    const bgMusic = document.getElementById("bgMusic");
+
+    let entered = false;
+
+    // ENTER WEBSITE
+    enterButton.addEventListener("click", function() {
+        if (entered) return;
+        entered = true;
+
+        mainWebsite.classList.add("show");
+        enterScreen.classList.add("hide");
+
+        // Start music after user click.
+        bgMusic.play().catch(function() {});
+
+        startTyping();
+    });
+
+    // MODAL OPEN/CLOSE
+    function openModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.add("active");
+
+            if (id === "letterModal") startTyping();
+        }
+    }
+
+    function closeModal(modal) {
+        modal.classList.remove("active");
+    }
+
+    document.querySelectorAll("[data-modal]").forEach(button => {
+        button.addEventListener("click", function() {
+            openModal(button.dataset.modal);
+        });
+    });
+
+    document.querySelectorAll("[data-open]").forEach(button => {
+        button.addEventListener("click", function() {
+            openModal(button.dataset.open);
+        });
+    });
+
+    document.querySelectorAll(".close-modal").forEach(button => {
+        button.addEventListener("click", function() {
+            closeModal(button.closest(".modal"));
+        });
+    });
+
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.addEventListener("click", function(event) {
+            if (event.target === modal) closeModal(modal);
+        });
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            document.querySelectorAll(".modal.active").forEach(closeModal);
+        }
+    });
+
+    // ENVELOPE
+    const envelope = document.getElementById("envelope");
+    const envelopeToggle = document.getElementById("envelopeToggle");
+    const envelopeHint = document.getElementById("envelopeHint");
+
+    function toggleEnvelope() {
+        const isOpen = envelope.classList.toggle("open");
+
+        envelopeHint.textContent = isOpen
+            ? "Your letter is open 💙"
+            : "Tap the envelope to open it 💌";
+
+        envelopeToggle.textContent = isOpen
+            ? "Close My Letter"
+            : "Open My Letter";
+    }
+
+    envelope.addEventListener("click", toggleEnvelope);
+    envelopeToggle.addEventListener("click", toggleEnvelope);
+
+    // TYPING LETTER
+    const letter =
+     "I love you always baby, sorry po sa mga pag kukulang ko and salamat dahil nanjan ka palagi para sakin at hindi mo akalain na ang tagal na pala natin at alam kong hindi lang hanggang dito ang kaya natin kaya pakita natin sa ibang tao na kaya natin mag sama kahit na gantong sitwasyon tayo and ayun lang po tibayan pa natin dalawa hanggang dumating na yung oras na pwede na tayong mag sama lumabas na hindi limitado ang oras, tatagan pa natin tong rs natin sorry po kung minsan sa ugaling naipapakita ko and salamat kasi kahit minsan na sasaktan kona damdamin mo pero hindi ka parin sumusuko na mahalin ako kaya maraming maraming salamat po,  sorry nga pala nung nakaraan nakalimutan ko yung monthsarry natin hehe dami po kasing iniisip eh kaya po nghingi po ako ng fav song and pic sayo ginamit ko dito  HAHAHAHAHA  💙";
+
+    let typingStarted = false;
+
+    function startTyping() {
+        if (typingStarted) return;
+        typingStarted = true;
+
+        const target = document.getElementById("typedLetter");
+        let index = 0;
+
+        function type() {
+            if (index < letter.length) {
+                target.textContent += letter.charAt(index);
+                index++;
+                setTimeout(type, 35);
+            }
+        }
+
+        type();
+    }
+
+    // COUNTDOWN
+    function updateCountdown() {
+        const targetDate = new Date(2026, 11, 29, 0, 0, 0);
+        const difference = targetDate - new Date();
+
+        const values = {
+            days: Math.max(0, Math.floor(difference / 86400000)),
+            hours: Math.max(0, Math.floor(difference / 3600000) % 24),
+            minutes: Math.max(0, Math.floor(difference / 60000) % 60),
+            seconds: Math.max(0, Math.floor(difference / 1000) % 60)
+        };
+
+        Object.keys(values).forEach(id => {
+            document.getElementById(id).textContent = values[id];
+        });
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // RANDOM MESSAGES
+    const messages = [
+        "I love you so much baby. 💙",
+        "Thank you for being part of my life.",
+        "You make ordinary days feel special. ✨",
+        "I am grateful to have you in my life.",
+        "You will always be someone special to me. 💙",
+        "Here to more memories and happy moments together.",
+        "You are my favorite notification. 💌",
+        "I hope you always remember how appreciated you are."
+    ];
+
+    document.getElementById("messageButton").addEventListener("click", function() {
+        const random = Math.floor(Math.random() * messages.length);
+        document.getElementById("randomMessage").textContent = messages[random];
+    });
+
+    // STARS
+    const stars = document.getElementById("stars");
+
+    for (let i = 0; i < 120; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        stars.appendChild(star);
+    }
+
+    // FLOATING HEARTS
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = ["💙","♡","✨","💗"][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random()*22) + "px";
+
+        document.getElementById("effects").appendChild(heart);
+        setTimeout(() => heart.remove(), 9000);
+    }
+
+    setInterval(createHeart, 700);
+
+    // BUTTERFLIES
+    function createButterfly() {
+        const butterfly = document.createElement("div");
+        butterfly.className = "butterfly";
+        butterfly.textContent = "🦋";
+        butterfly.style.left = Math.random() * 100 + "vw";
+        butterfly.style.top = (50 + Math.random()*40) + "vh";
+
+        document.getElementById("effects").appendChild(butterfly);
+        setTimeout(() => butterfly.remove(), 12000);
+    }
+
+    setInterval(createButterfly, 4500);
+
+    // SHOOTING STARS
+    function createShootingStar() {
+        const star = document.createElement("div");
+        star.className = "shooting-star";
+        star.style.left = (50 + Math.random()*50) + "vw";
+        star.style.top = Math.random()*50 + "vh";
+
+        document.getElementById("effects").appendChild(star);
+        setTimeout(() => star.remove(), 1600);
+    }
+
+    setInterval(createShootingStar, 3500);
+
+    // CLICK SPARKLES
+    document.addEventListener("click", function(event) {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.textContent = "✦";
+        sparkle.style.left = event.clientX + "px";
+        sparkle.style.top = event.clientY + "px";
+
+        document.getElementById("effects").appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    });
+
+    // CURSOR GLOW
+    const cursorGlow = document.getElementById("cursorGlow");
+
+    document.addEventListener("mousemove", function(event) {
+        cursorGlow.style.left = event.clientX + "px";
+        cursorGlow.style.top = event.clientY + "px";
+    });
+
+});
+</script>
+
+</body>
+</html>
